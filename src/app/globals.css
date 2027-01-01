@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* 눈누 CDN 폰트. 로드에 실패하면 Gowun Dodum → sans-serif로 대체됩니다. */
+@font-face {
+  font-family: "NanumBarunpen";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumBarunpen.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KyoboHand";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/KyoboHand.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --desk: #f2f0eb;
+  --paper: #fdfcfa;
+  --guide: #e7e4dd;
+  --grid: #efece6;
+  --ink: #33322f;
+  --ink-soft: #6f6c65;
+  --pen-family: "NanumBarunpen", var(--font-gowun), sans-serif;
+  --pen-spacing: 0;
+}
+
+/* 포인트·서브 색은 지정된 에디션 색 그대로, deep은 글자와 버튼 대비용으로 한 단계 진한 색입니다. */
+:root,
+[data-theme="charcoal"] { --point: #3a3a38; --sub: #eae8e3; --deep: #3a3a38; }
+[data-theme="rose"] { --point: #c88a92; --sub: #f6eaeb; --deep: #97606a; }
+[data-theme="serenity"] { --point: #6e8ca8; --sub: #ebf0f5; --deep: #4d6b87; }
+[data-theme="sage"] { --point: #6e8f7b; --sub: #ebf2ee; --deep: #4d6e5a; }
+
+[data-font="pen"] { --pen-family: "NanumBarunpen", var(--font-gowun), sans-serif; --pen-spacing: 0; }
+[data-font="hand"] { --pen-family: "KyoboHand", var(--font-gowun), sans-serif; --pen-spacing: 0; }
+[data-font="print"] { --pen-family: var(--font-gowun), sans-serif; --pen-spacing: 0.02em; }
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-paper: var(--paper);
+  --color-guide: var(--guide);
+  --color-grid: var(--grid);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-point: var(--point);
+  --color-sub: var(--sub);
+  --color-deep: var(--deep);
+  --font-sans: var(--font-gowun), sans-serif;
+  --font-stationery: var(--font-jost), var(--font-gowun), sans-serif;
+}
+
+html { color-scheme: light; }
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-gowun), sans-serif;
+  font-synthesis: none;
+  word-break: keep-all;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--sub); }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 1.5px solid var(--deep); outline-offset: 2px; }
+
+@utility font-neat-pen {
+  font-family: var(--pen-family);
+  letter-spacing: var(--pen-spacing);
+}
+/* 영문 라벨: DATE, TASKS, TIME TABLE … */
+@utility label-caps {
+  font-family: var(--font-jost), sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* 고정 일정: 연회색 사선 빗금 */
+.hatch {
+  background: repeating-linear-gradient(135deg, #dbd7ce 0 1px, transparent 1px 5px) #f4f2ed;
+}
+
+/* 마일드라이너 형광펜: 양 끝에 잉크가 살짝 고이고 가운데는 맑게 */
+.marker {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent 30% 72%, rgb(255 255 255 / 0.18)),
+    linear-gradient(
+      92deg,
+      color-mix(in srgb, var(--hl) 92%, transparent),
+      color-mix(in srgb, var(--hl) 66%, transparent) 9px,
+      color-mix(in srgb, var(--hl) 58%, transparent) 55%,
+      color-mix(in srgb, var(--hl) 70%, transparent) calc(100% - 7px),
+      color-mix(in srgb, var(--hl) 88%, transparent)
+    );
+  mix-blend-mode: multiply;
+}
+.marker-draw {
+  animation: marker-draw 420ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  transition: width 420ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes marker-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* 펼친 노트의 가운데 접힘 그림자 */
+.spine-left { background: linear-gradient(to left, rgb(70 62 48 / 0.1), rgb(70 62 48 / 0.035) 14px, transparent 44px); }
+.spine-right { background: linear-gradient(to right, rgb(70 62 48 / 0.075), rgb(70 62 48 / 0.025) 14px, transparent 40px); }
+
+dialog::backdrop { background: rgb(51 50 47 / 0.28); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
